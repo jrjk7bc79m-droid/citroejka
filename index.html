@@ -7,41 +7,53 @@
 <link rel="manifest" href="manifest.webmanifest">
 <title>Citroejka</title>
 <style>
-:root{color-scheme:dark;--bg:#101114;--panel:#1b1d21;--muted:#9298a1;--line:#30343b;--white:#f5f6f7;--green:#65d6a0}
+:root{color-scheme:dark;--bg:#101114;--panel:#1b1d21;--muted:#9298a1;--line:#30343b;--white:#f5f6f7;--green:#65d6a0;--amber:#f2c56b;--blue:#72b7ff}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--white);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
 main{max-width:480px;margin:auto;padding:calc(18px + env(safe-area-inset-top)) 18px calc(26px + env(safe-area-inset-bottom))}
 header{display:flex;justify-content:space-between;align-items:center;padding:8px 2px 18px;border-bottom:1px solid var(--line)}
 .kicker{font-size:10px;letter-spacing:.18em;color:var(--muted);text-transform:uppercase}
 h1{font-size:25px;letter-spacing:-.05em;margin:4px 0 0}.badge{font-size:11px;color:#ffd88a;background:#342b1b;padding:7px 10px;border-radius:20px}
 .hero{text-align:center;padding:22px 0 14px}.eyebrow{font-size:11px;letter-spacing:.14em;color:var(--muted);text-transform:uppercase}
-.car-wrap{height:220px;display:flex;align-items:center;justify-content:center;position:relative;margin:8px -12px 0}
-.car-wrap:after{content:"";position:absolute;bottom:20px;width:82%;height:34px;border-radius:50%;border:1px solid #6c849d55;box-shadow:0 0 25px #4c83b833;pointer-events:none}
-.car-wrap img{width:112%;max-width:520px;max-height:230px;object-fit:contain;position:relative;z-index:1;filter:drop-shadow(0 16px 18px #0009)}
+.car-wrap{height:225px;display:flex;align-items:center;justify-content:center;position:relative;margin:8px -12px 0;overflow:hidden}
+.car-wrap:before{content:"";position:absolute;bottom:23px;width:78%;height:26px;border-radius:50%;background:#7fa9d51a;filter:blur(15px);transition:all .7s ease}
+.car-wrap:after{content:"";position:absolute;bottom:20px;width:82%;height:34px;border-radius:50%;border:1px solid #6c849d55;box-shadow:0 0 25px #4c83b833;pointer-events:none;transition:all .7s ease}
+.car-wrap img{width:112%;max-width:520px;max-height:230px;object-fit:contain;position:relative;z-index:1;filter:drop-shadow(0 16px 18px #0009);animation:car-arrive 1.1s cubic-bezier(.2,.8,.2,1) both, car-idle 5s ease-in-out 1.1s infinite;transition:filter .6s ease,transform .6s ease}
+@keyframes car-arrive{from{opacity:0;transform:translateY(22px) scale(.96);filter:blur(5px)}to{opacity:1;transform:translateY(0) scale(1);filter:drop-shadow(0 16px 18px #0009)}}
+@keyframes car-idle{0%,100%{translate:0 0}50%{translate:0 -5px}}
+.car-wrap.running:before{background:#69b9ff55;filter:blur(22px);width:84%;height:34px}
+.car-wrap.running:after{border-color:#65baffaa;box-shadow:0 0 30px #4c9fff66}
+.car-wrap.running img{filter:drop-shadow(0 0 12px #5aaeff66) drop-shadow(0 16px 18px #0009)}
+.car-wrap.locked:after{border-color:#65d6a088;box-shadow:0 0 24px #65d6a044}
 .model{font-size:23px;font-weight:600;letter-spacing:-.04em}.detail{font-size:12px;color:var(--muted);margin-top:5px}
 .status{display:inline-flex;align-items:center;gap:8px;margin-top:13px;font-size:12px;color:#c5cad1}
-.dot{width:7px;height:7px;background:var(--green);border-radius:50%;box-shadow:0 0 10px #65d6a077}
+.dot{width:7px;height:7px;background:var(--amber);border-radius:50%;box-shadow:0 0 10px #f2c56b77;transition:all .3s}
+.dot.online{background:var(--green);box-shadow:0 0 10px #65d6a077}.dot.running{background:var(--blue);box-shadow:0 0 10px #72b7ff99}
 .metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:12px 0 22px}
-.metric{background:var(--panel);border:1px solid #282c32;border-radius:14px;padding:13px 10px;min-height:77px}
+.metric{background:var(--panel);border:1px solid #282c32;border-radius:14px;padding:13px 10px;min-height:77px;transition:border-color .3s,transform .3s}
+.metric.pulse{border-color:#72b7ff88;transform:translateY(-2px)}
 .label{font-size:9px;color:var(--muted);letter-spacing:.08em;margin-bottom:9px}.value{font-size:19px;font-weight:600;letter-spacing:-.04em}.unit{font-size:10px;color:var(--muted);margin-left:3px}
 .section{display:flex;justify-content:space-between;align-items:center;margin:20px 2px 11px;font-size:14px;font-weight:600}.section small{font-size:10px;color:var(--muted);font-weight:400}
 .controls{display:grid;grid-template-columns:1fr 1fr;gap:9px}
-button{min-height:57px;border:1px solid #343941;border-radius:14px;background:#e9ebee;color:#111318;font-size:14px;font-weight:650}
+button{min-height:57px;border:1px solid #343941;border-radius:14px;background:#e9ebee;color:#111318;font-size:14px;font-weight:650;transition:transform .15s,background .25s,border-color .25s}
 button.dark{background:var(--panel);color:var(--white)}
-button:active{transform:scale(.985)}
+button:active{transform:scale(.975)}
+button.active{border-color:#65d6a0;background:#193127;color:#caffdf}
+button.running-btn{border-color:#72b7ff;background:#17283a;color:#d9edff}
 .event{display:flex;gap:11px;padding:14px;border:1px solid #292d33;border-radius:14px;background:var(--panel);font-size:12px}
 .event-icon{width:30px;height:30px;border-radius:10px;background:#342a1d;display:grid;place-items:center}.event p{margin:5px 0 0;color:var(--muted);line-height:1.4}
 .note{font-size:10px;line-height:1.5;color:var(--muted);margin-top:12px}
 footer{text-align:center;color:#666d76;font-size:10px;margin-top:24px}
 .toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translate(-50%,18px);opacity:0;background:#f2f3f5;color:#111;padding:12px 16px;border-radius:12px;font-size:12px;transition:.2s;max-width:90%;text-align:center;z-index:5}.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body><main>
 <header><div><div class="kicker">Personal vehicle interface</div><h1>Citroejka</h1></div><div class="badge">● DEMO</div></header>
 <section class="hero">
 <div class="eyebrow">Ваш автомобиль</div>
-<div class="car-wrap"><img src="assets/crosser.png" alt="Белый Citroën C-Crosser"></div>
+<div class="car-wrap" id="car"><img src="assets/crosser.png" alt="Белый Citroën C-Crosser"></div>
 <div class="model">Citroën C-Crosser</div><div class="detail">2012 · White · 18″ Peugeot 4007 wheels</div>
-<div class="status"><span class="dot"></span> Автомобиль пока не подключён</div>
+<div class="status"><span class="dot" id="dot"></span><span id="status">Автомобиль пока не подключён</span></div>
 </section>
 <div class="metrics">
 <div class="metric"><div class="label">АККУМУЛЯТОР</div><div class="value">12.6<span class="unit">В</span></div></div>
@@ -51,19 +63,36 @@ footer{text-align:center;color:#666d76;font-size:10px;margin-top:24px}
 <div class="metric"><div class="label">МОТОЧАСЫ</div><div class="value">164<span class="unit">ч</span></div></div>
 <div class="metric"><div class="label">БАЛАНС SIM</div><div class="value">22<span class="unit">₽</span></div></div>
 </div>
-<div class="section">Управление <small>API пока не подключён</small></div>
+<div class="section">Управление <small>Демо · команды не отправляются</small></div>
 <div class="controls">
-<button data-action="Постановка на охрану">🔒　Охрана</button>
-<button class="dark" data-action="Снятие с охраны">🔓　Снять с охраны</button>
-<button class="dark" data-action="Запуск двигателя">▶　Запустить</button>
-<button class="dark" data-action="Остановка двигателя">■　Остановить</button>
+<button id="lock">🔒　Охрана: выкл.</button>
+<button class="dark" id="unlock">🔓　Снять с охраны</button>
+<button class="dark" id="start">▶　Запустить</button>
+<button class="dark" id="stop">■　Остановить</button>
 </div>
-<div class="note">Демонстрационный режим: цифры взяты с твоего скриншота StarLine и пока не обновляются. Кнопки не отправляют команды автомобилю. Реальное управление подключим после настройки защищённого сервера и проверки возможностей S96 v2.</div>
+<div class="note">Анимация и переключатели работают локально для демонстрации интерфейса. Они НЕ подключены к StarLine и не управляют автомобилем. Показатели выше — пример со скриншота и не обновляются.</div>
 <div class="section">Последнее событие</div>
-<div class="event"><div class="event-icon">⚠</div><div><b>Сработал тревожный датчик</b><p>19:40 · Пример события со скриншота StarLine.</p></div></div>
+<div class="event"><div class="event-icon" id="eventIcon">⚠</div><div><b id="eventTitle">Сработал тревожный датчик</b><p id="eventText">19:40 · Пример события со скриншота StarLine.</p></div></div>
 <footer>Citroejka · personal car interface</footer>
 </main><div class="toast" id="toast"></div>
 <script>
-let t;const toast=document.getElementById('toast');
-document.querySelectorAll('button[data-action]').forEach(b=>b.addEventListener('click',()=>{toast.textContent=b.dataset.action+' — пока только макет, команда не отправлена.';toast.classList.add('show');clearTimeout(t);t=setTimeout(()=>toast.classList.remove('show'),2600)}));
+const car=document.getElementById('car'),dot=document.getElementById('dot'),statusEl=document.getElementById('status');
+const lock=document.getElementById('lock'),unlock=document.getElementById('unlock'),start=document.getElementById('start'),stop=document.getElementById('stop');
+const toast=document.getElementById('toast');let locked=false,running=false,timer;
+function message(s){toast.textContent=s;toast.classList.add('show');clearTimeout(timer);timer=setTimeout(()=>toast.classList.remove('show'),2800)}
+function render(){
+ car.classList.toggle('locked',locked);car.classList.toggle('running',running);
+ dot.className='dot'+(running?' running':locked?' online':'');
+ statusEl.textContent=running?'Двигатель запущен · DEMO':locked?'Охрана включена · DEMO':'Демо-режим · автомобиль не подключён';
+ lock.classList.toggle('active',locked);lock.textContent=locked?'🔒　Охрана: вкл.':'🔒　Охрана: выкл.';
+ unlock.classList.toggle('active',!locked);start.classList.toggle('running-btn',running);
+ document.getElementById('eventIcon').textContent=running?'▶':locked?'🔒':'⚠';
+ document.getElementById('eventTitle').textContent=running?'Демонстрационный запуск двигателя':locked?'Демонстрационная постановка на охрану':'Нет подключения к StarLine';
+ document.getElementById('eventText').textContent='Локальная анимация интерфейса. Команда автомобилю не отправлялась.';
+}
+lock.onclick=()=>{locked=true;render();message('Демо: охрана включена визуально. Команда не отправлена.')};
+unlock.onclick=()=>{locked=false;render();message('Демо: охрана выключена визуально. Команда не отправлена.')};
+start.onclick=()=>{running=true;render();message('Демо: двигатель показан работающим. Автомобиль не запускался.')};
+stop.onclick=()=>{running=false;render();message('Демо: двигатель показан остановленным. Команда не отправлена.')};
+render();
 </script></body></html>
