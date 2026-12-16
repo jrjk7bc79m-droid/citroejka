@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#101114">
+<link rel="manifest" href="manifest.webmanifest">
+<title>Citroejka</title>
+<style>
+:root{color-scheme:dark;--bg:#101114;--panel:#1b1d21;--muted:#9298a1;--line:#30343b;--white:#f5f6f7;--green:#65d6a0}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--white);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+main{max-width:480px;margin:auto;padding:calc(18px + env(safe-area-inset-top)) 18px calc(26px + env(safe-area-inset-bottom))}
+header{display:flex;justify-content:space-between;align-items:center;padding:8px 2px 18px;border-bottom:1px solid var(--line)}
+.kicker{font-size:10px;letter-spacing:.18em;color:var(--muted);text-transform:uppercase}
+h1{font-size:25px;letter-spacing:-.05em;margin:4px 0 0}.badge{font-size:11px;color:#ffd88a;background:#342b1b;padding:7px 10px;border-radius:20px}
+.hero{text-align:center;padding:22px 0 14px}.eyebrow{font-size:11px;letter-spacing:.14em;color:var(--muted);text-transform:uppercase}
+.car-wrap{height:220px;display:flex;align-items:center;justify-content:center;position:relative;margin:8px -12px 0}
+.car-wrap:after{content:"";position:absolute;bottom:20px;width:82%;height:34px;border-radius:50%;border:1px solid #6c849d55;box-shadow:0 0 25px #4c83b833;pointer-events:none}
+.car-wrap img{width:112%;max-width:520px;max-height:230px;object-fit:contain;position:relative;z-index:1;filter:drop-shadow(0 16px 18px #0009)}
+.model{font-size:23px;font-weight:600;letter-spacing:-.04em}.detail{font-size:12px;color:var(--muted);margin-top:5px}
+.status{display:inline-flex;align-items:center;gap:8px;margin-top:13px;font-size:12px;color:#c5cad1}
+.dot{width:7px;height:7px;background:var(--green);border-radius:50%;box-shadow:0 0 10px #65d6a077}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:12px 0 22px}
+.metric{background:var(--panel);border:1px solid #282c32;border-radius:14px;padding:13px 10px;min-height:77px}
+.label{font-size:9px;color:var(--muted);letter-spacing:.08em;margin-bottom:9px}.value{font-size:19px;font-weight:600;letter-spacing:-.04em}.unit{font-size:10px;color:var(--muted);margin-left:3px}
+.section{display:flex;justify-content:space-between;align-items:center;margin:20px 2px 11px;font-size:14px;font-weight:600}.section small{font-size:10px;color:var(--muted);font-weight:400}
+.controls{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+button{min-height:57px;border:1px solid #343941;border-radius:14px;background:#e9ebee;color:#111318;font-size:14px;font-weight:650}
+button.dark{background:var(--panel);color:var(--white)}
+button:active{transform:scale(.985)}
+.event{display:flex;gap:11px;padding:14px;border:1px solid #292d33;border-radius:14px;background:var(--panel);font-size:12px}
+.event-icon{width:30px;height:30px;border-radius:10px;background:#342a1d;display:grid;place-items:center}.event p{margin:5px 0 0;color:var(--muted);line-height:1.4}
+.note{font-size:10px;line-height:1.5;color:var(--muted);margin-top:12px}
+footer{text-align:center;color:#666d76;font-size:10px;margin-top:24px}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translate(-50%,18px);opacity:0;background:#f2f3f5;color:#111;padding:12px 16px;border-radius:12px;font-size:12px;transition:.2s;max-width:90%;text-align:center;z-index:5}.toast.show{opacity:1;transform:translate(-50%,0)}
+</style>
+</head>
+<body><main>
+<header><div><div class="kicker">Personal vehicle interface</div><h1>Citroejka</h1></div><div class="badge">● DEMO</div></header>
+<section class="hero">
+<div class="eyebrow">Ваш автомобиль</div>
+<div class="car-wrap"><img src="assets/crosser.png" alt="Белый Citroën C-Crosser"></div>
+<div class="model">Citroën C-Crosser</div><div class="detail">2012 · White · 18″ Peugeot 4007 wheels</div>
+<div class="status"><span class="dot"></span> Автомобиль пока не подключён</div>
+</section>
+<div class="metrics">
+<div class="metric"><div class="label">АККУМУЛЯТОР</div><div class="value">12.6<span class="unit">В</span></div></div>
+<div class="metric"><div class="label">ТЕМП. ДВИГАТЕЛЯ</div><div class="value">−2<span class="unit">°C</span></div></div>
+<div class="metric"><div class="label">ТЕМП. АВТО</div><div class="value">+3<span class="unit">°C</span></div></div>
+<div class="metric"><div class="label">СВЯЗЬ</div><div class="value">GSM</div></div>
+<div class="metric"><div class="label">МОТОЧАСЫ</div><div class="value">164<span class="unit">ч</span></div></div>
+<div class="metric"><div class="label">БАЛАНС SIM</div><div class="value">22<span class="unit">₽</span></div></div>
+</div>
+<div class="section">Управление <small>API пока не подключён</small></div>
+<div class="controls">
+<button data-action="Постановка на охрану">🔒　Охрана</button>
+<button class="dark" data-action="Снятие с охраны">🔓　Снять с охраны</button>
+<button class="dark" data-action="Запуск двигателя">▶　Запустить</button>
+<button class="dark" data-action="Остановка двигателя">■　Остановить</button>
+</div>
+<div class="note">Демонстрационный режим: цифры взяты с твоего скриншота StarLine и пока не обновляются. Кнопки не отправляют команды автомобилю. Реальное управление подключим после настройки защищённого сервера и проверки возможностей S96 v2.</div>
+<div class="section">Последнее событие</div>
+<div class="event"><div class="event-icon">⚠</div><div><b>Сработал тревожный датчик</b><p>19:40 · Пример события со скриншота StarLine.</p></div></div>
+<footer>Citroejka · personal car interface</footer>
+</main><div class="toast" id="toast"></div>
+<script>
+let t;const toast=document.getElementById('toast');
+document.querySelectorAll('button[data-action]').forEach(b=>b.addEventListener('click',()=>{toast.textContent=b.dataset.action+' — пока только макет, команда не отправлена.';toast.classList.add('show');clearTimeout(t);t=setTimeout(()=>toast.classList.remove('show'),2600)}));
+</script></body></html>
