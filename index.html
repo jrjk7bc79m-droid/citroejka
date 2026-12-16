@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#070b11">
+<title>Citroejka — C-Crosser</title>
+<style>
+:root{--bg:#070b11;--panel:#111923;--line:#263443;--muted:#91a1b2;--white:#f4f8fc;--green:#00ef91;--blue:#48aaff;--red:#ff4057}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% 12%,#172536 0,#090f18 42%,#05080d 100%);color:var(--white);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+.app{max-width:760px;margin:auto;padding:16px 15px 28px}.top{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #263341;padding:7px 3px 16px}.brand{display:flex;align-items:center;gap:11px}.logo{font-size:30px;color:#e8f2fc}.eyebrow{font-size:9px;letter-spacing:3px;color:#8da0b4}.brand h1{font-size:25px;margin:2px 0 0;letter-spacing:-1px}.connection{text-align:right;font-size:12px;color:#dce7f1}.online{color:var(--green);font-weight:700;margin-top:4px}.title{display:flex;justify-content:space-between;align-items:flex-start;margin:22px 4px 4px}.title h2{font-size:27px;line-height:1.05;margin:0 0 8px}.sub{color:#b4c1ce;font-size:13px;line-height:1.6}.badge{border:1px solid #287b59;color:var(--green);border-radius:20px;padding:7px 10px;font-size:10px;letter-spacing:1px;white-space:nowrap}
+.carstage{position:relative;margin:4px -2px 14px;padding:0 0 5px;overflow:hidden;border-radius:20px;background:radial-gradient(ellipse at 52% 68%,#42556a 0,#1b2a3a 25%,#0a111a 65%,transparent 100%);min-height:265px}
+.carstage:after{content:"";position:absolute;left:8%;right:8%;bottom:23px;height:2px;background:linear-gradient(90deg,transparent,#8db8da,transparent);filter:blur(4px)}
+.car-svg{width:100%;height:auto;max-height:300px;position:relative;z-index:1;display:block;margin:auto;filter:drop-shadow(0 18px 16px #000b)}
+.light{opacity:0;transition:opacity .35s,filter .35s}.running .light{opacity:1;filter:drop-shadow(0 0 8px #fff) drop-shadow(0 0 20px #8ccfff)}.beam{opacity:0;transition:opacity .35s}.running .beam{opacity:.55}
+.car-caption{display:flex;align-items:center;justify-content:space-between;padding:0 12px 4px;position:relative;z-index:2;font-size:12px;color:#c4d2df}.state{color:var(--green);font-weight:700}
+.presets{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:10px 0 15px}.preset{border:1px solid #354657;background:linear-gradient(145deg,#17222e,#0d141d);border-radius:15px;padding:13px 5px;color:#dbe5ef;font-size:12px;min-height:64px}.preset.active{border:1.5px solid var(--green);box-shadow:0 0 15px #00ef9120;color:#fff}.preset .ico{display:block;font-size:19px;margin-bottom:5px}.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0}.metric{background:linear-gradient(145deg,#18232e,#0c131c);border:1px solid #2b3b4b;border-radius:14px;padding:12px 10px;min-width:0}.metric .label{font-size:10px;color:#aab8c6;white-space:nowrap}.metric .value{font-size:21px;font-weight:750;margin:7px 0 3px}.metric .unit{font-size:11px;color:#aab8c6}.bar{height:5px;border-radius:6px;background:#293643;margin-top:8px;overflow:hidden}.bar i{display:block;height:100%;width:70%;background:var(--green);border-radius:6px}
+.controls{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:16px 0}.btn{border:1px solid #526477;border-radius:13px;background:linear-gradient(145deg,#263340,#111a24);color:#f3f7fb;padding:15px 8px;font-size:13px;font-weight:700;min-height:58px}.btn.primary{border:1px solid var(--green);background:linear-gradient(120deg,#063b2a,#10251f);box-shadow:0 0 14px #00ef9120}.btn:active,.preset:active{transform:scale(.985)}.section-head{display:flex;justify-content:space-between;align-items:center;margin:20px 4px 9px;font-weight:700}.section-head small{font-weight:400;color:#a7b5c3}.events{border-top:1px solid #293847}.event{display:flex;align-items:center;gap:10px;padding:12px 5px;border-bottom:1px solid #253341;font-size:12px;color:#d4dee8}.event .dot{width:25px;height:25px;border-radius:50%;display:grid;place-items:center;background:#123d30;color:var(--green);font-size:13px}.event time{margin-left:auto;color:#8d9cac}.notice{margin:17px 2px 0;padding:11px 13px;border:1px solid #314252;border-radius:12px;color:#9eafbf;font-size:10px;line-height:1.5;background:#0b121a}.tabs{display:flex;justify-content:space-around;margin:19px -15px 0;padding:15px 4px 2px;border-top:1px solid #2a3948;color:#8fa0b0;font-size:10px}.tabs span{text-align:center}.tabs b{display:block;font-size:18px;margin-bottom:4px;color:#cbd8e5}.tabs .selected,.tabs .selected b{color:var(--green)}
+@media(min-width:600px){.app{padding-left:24px;padding-right:24px}.metrics{grid-template-columns:repeat(6,1fr)}.carstage{min-height:310px}.car-svg{max-height:340px}.metric .value{font-size:19px}}
+</style>
+</head>
+<body>
+<main class="app">
+<header class="top">
+ <div class="brand"><div class="logo">✦</div><div><div class="eyebrow">PERSONAL VEHICLE INTERFACE</div><h1>Citroejka</h1></div></div>
+ <div class="connection">StarLine S96 v2<div class="online">● ДЕМО-РЕЖИМ</div></div>
+</header>
+<section class="title">
+ <div><h2>Citroën<br>C-Crosser</h2><div class="sub">2012 · Белый<br>2.4 (170 л.с.) · AWD</div></div>
+ <div class="badge" id="securityBadge">● СНЯТ С ОХРАНЫ</div>
+</section>
+<section class="carstage" id="carstage">
+<svg class="car-svg" viewBox="0 0 720 330" role="img" aria-label="Белый Citroën C-Crosser">
+ <defs>
+  <linearGradient id="body" x1="0" y1="0" x2="0.2" y2="1"><stop stop-color="#fff"/><stop offset=".38" stop-color="#cbd5df"/><stop offset=".7" stop-color="#718092"/><stop offset="1" stop-color="#e7edf3"/></linearGradient>
+  <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#243b51"/><stop offset=".5" stop-color="#07111c"/><stop offset="1" stop-color="#40566b"/></linearGradient>
+  <radialGradient id="lamp"><stop stop-color="#fff"/><stop offset=".4" stop-color="#e7f7ff"/><stop offset="1" stop-color="#75bdff"/></radialGradient>
+ </defs>
+ <ellipse cx="360" cy="286" rx="270" ry="18" fill="#000" opacity=".65"/>
+ <!-- wheels -->
+ <g fill="#090d12" stroke="#687887" stroke-width="5"><circle cx="205" cy="251" r="52"/><circle cx="541" cy="251" r="52"/></g>
+ <g fill="#aebbc7" stroke="#303e4b" stroke-width="5"><circle cx="205" cy="251" r="31"/><circle cx="541" cy="251" r="31"/></g>
+ <g stroke="#536271" stroke-width="5"><path d="M205 222v58M176 251h58M184 230l42 42M226 230l-42 42"/><path d="M541 222v58M512 251h58M520 230l42 42M562 230l-42 42"/></g>
+ <!-- body -->
+ <path d="M83 230 L102 185 Q119 167 177 155 L239 91 Q260 70 302 68 L458 68 Q494 69 520 105 L575 158 Q627 168 650 194 L665 231 Q668 249 646 253 L601 253 Q590 190 541 190 Q489 190 480 253 L265 253 Q254 190 205 190 Q155 190 151 253 L101 250 Q79 247 83 230Z" fill="url(#body)" stroke="#dce5ed" stroke-width="3"/>
+ <!-- windows -->
+ <path d="M254 94 Q270 79 303 79 L361 79 L361 151 L202 151Z" fill="url(#glass)" stroke="#9eacb9" stroke-width="3"/>
+ <path d="M374 79 L453 80 Q476 83 493 111 L525 151 L374 151Z" fill="url(#glass)" stroke="#9eacb9" stroke-width="3"/>
+ <path d="M369 80v73" stroke="#aab7c3" stroke-width="4"/>
+ <path d="M205 159h322" stroke="#f8fbff" stroke-width="3" opacity=".7"/>
+ <!-- grille and front -->
+ <path d="M84 190 Q125 175 174 174 L188 205 L98 216Z" fill="#dbe3eb" stroke="#718091" stroke-width="3"/>
+ <path d="M96 215 L185 210 L179 229 L91 232Z" fill="#17212b" stroke="#9ba9b7" stroke-width="2"/>
+ <path d="M103 220h72M111 226h60" stroke="#9eacb9" stroke-width="3"/>
+ <path d="M89 187 Q112 177 157 174 L176 185 L166 198 L91 204Z" fill="#eaf4fb" stroke="#8495a6" stroke-width="2"/>
+ <path class="light" d="M91 187 Q112 177 157 174 L176 185 L166 198 L91 204Z" fill="url(#lamp)"/>
+ <path d="M87 235 Q102 231 119 232 L124 246 L89 246Z" fill="#293642" stroke="#9aa9b6" stroke-width="2"/>
+ <ellipse class="light" cx="105" cy="239" rx="13" ry="6" fill="url(#lamp)"/>
+ <!-- beams -->
+ <path class="beam" d="M90 190 L5 150 L5 230Z" fill="#d7efff" opacity=".35"/>
+ <path class="beam" d="M105 239 L15 223 L15 260Z" fill="#d7efff" opacity=".3"/>
+ <!-- details -->
+ <path d="M193 158 L187 244 M374 157v90 M528 158l24 88" stroke="#718091" stroke-width="2" opacity=".8"/>
+ <path d="M221 171h115M390 171h91" stroke="#fff" stroke-width="2" opacity=".65"/>
+ <rect x="407" y="183" width="31" height="4" rx="2" fill="#7b8997"/><rect x="445" y="183" width="31" height="4" rx="2" fill="#7b8997"/>
+ <path d="M635 197l22 4 5 19-24 2Z" fill="#dce6ef"/><path d="M641 201l15 3 2 10-17 1Z" fill="#ff4354"/>
+ <text x="342" y="215" font-size="12" fill="#eaf1f8" text-anchor="middle" opacity=".8">C-CROSSER</text>
+</svg>
+<div class="car-caption"><span id="carState">Двигатель выключен</span><span class="state" id="lightState">Фары выключены</span></div>
+</section>
+<section class="presets">
+ <button class="preset active" data-mode="off"><span class="ico">◯</span>Выключен</button>
+ <button class="preset" data-mode="on"><span class="ico">▶</span>Заведён</button>
+ <button class="preset" data-mode="armed"><span class="ico">♙</span>Под охраной</button>
+</section>
+<section class="metrics">
+ <div class="metric"><div class="label">▣ Аккумулятор</div><div class="value">12.6 <span class="unit">В</span></div><div class="bar"><i style="width:82%"></i></div></div>
+ <div class="metric"><div class="label">♨ Двигатель</div><div class="value" id="temp">+18 <span class="unit">°C</span></div><div class="bar"><i style="width:38%;background:#ffbd4a"></i></div></div>
+ <div class="metric"><div class="label">❄ На улице</div><div class="value">−2 <span class="unit">°C</span></div><div class="bar"><i style="width:35%;background:#48aaff"></i></div></div>
+ <div class="metric"><div class="label">⌂ В салоне</div><div class="value">+3 <span class="unit">°C</span></div><div class="bar"><i style="width:45%;background:#40d9e8"></i></div></div>
+ <div class="metric"><div class="label">⛽ Топливо</div><div class="value">68 <span class="unit">%</span></div><div class="bar"><i style="width:68%"></i></div></div>
+ <div class="metric"><div class="label">◷ Моточасы</div><div class="value">164 <span class="unit">ч</span></div><div class="bar"><i style="width:58%;background:#a2b3c4"></i></div></div>
+</section>
+<section class="controls">
+ <button class="btn" id="armBtn">♙　Поставить на охрану</button>
+ <button class="btn" id="disarmBtn">♙　Снять с охраны</button>
+ <button class="btn primary" id="startBtn">▶　Запуск двигателя</button>
+ <button class="btn" id="stopBtn">■　Остановить двигатель</button>
+</section>
+<div class="section-head"><span>◷ Последние события</span><small>ДЕМО</small></div>
+<section class="events" id="events">
+ <div class="event"><span class="dot">●</span><span>Интерфейс открыт</span><time>сейчас</time></div>
+ <div class="event"><span class="dot">✓</span><span>Связь с демонстрационным интерфейсом</span><time>—</time></div>
+</section>
+<div class="notice">ДЕМО-РЕЖИМ: кнопки меняют только отображение на этой странице. Команды StarLine и автомобилю не отправляются. Показания условные.</div>
+<nav class="tabs"><span class="selected"><b>⌂</b>Автомобиль</span><span><b>⌖</b>Карта</span><span><b>▥</b>Статистика</span><span><b>▤</b>События</span><span><b>▦</b>Сервисы</span></nav>
+</main>
+<script>
+const stage=document.getElementById('carstage');
+const stateText=document.getElementById('carState');
+const lightText=document.getElementById('lightState');
+const badge=document.getElementById('securityBadge');
+const temp=document.getElementById('temp');
+const buttons=[...document.querySelectorAll('.preset')];
+const events=document.getElementById('events');
+let mode='off';
+function addEvent(label,icon='✓'){
+ const row=document.createElement('div');row.className='event';
+ const dot=document.createElement('span');dot.className='dot';dot.textContent=icon;
+ const txt=document.createElement('span');txt.textContent=label;
+ const time=document.createElement('time');time.textContent=new Date().toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'});
+ row.append(dot,txt,time);events.prepend(row);
+ while(events.children.length>5)events.lastElementChild.remove();
+}
+function setMode(next,log=true){
+ mode=next;stage.classList.toggle('running',next==='on');
+ buttons.forEach(b=>b.classList.toggle('active',b.dataset.mode===next));
+ if(next==='on'){
+  stateText.textContent='Двигатель работает';lightText.textContent='Верхний и нижний свет: белый LED';
+  badge.textContent='● СНЯТ С ОХРАНЫ';badge.style.color='var(--green)';badge.style.borderColor='#287b59';
+  temp.innerHTML='+86 <span class="unit">°C</span>';
+ }else if(next==='armed){
+  stateText.textContent='Автомобиль под охраной';lightText.textContent='Фары выключены';
+  badge.textContent='● ПОД ОХРАНОЙ';badge.style.color='var(--red)';badge.style.borderColor='#8c3442';
+  temp.innerHTML='+18 <span class="unit">°C</span>';
+ }else{
+  stateText.textContent='Двигатель выключен';lightText.textContent='Фары выключены';
+  badge.textContent='● СНЯТ С ОХРАНЫ';badge.style.color='var(--green)';badge.style.borderColor='#287b59';
+  temp.innerHTML='+18 <span class="unit">°C</span>';
+ }
+ if(log)addEvent(next==='on'?'Двигатель запущен (демо)':next==='armed'?'Автомобиль поставлен на охрану (демо)':'Двигатель выключен (демо)',next==='armed'?'♙':'✓');
+}
+buttons.forEach(b=>b.addEventListener('click',()=>setMode(b.dataset.mode)));
+document.getElementById('startBtn').addEventListener('click',()=>setMode('on'));
+document.getElementById('stopBtn').addEventListener('click',()=>setMode('off'));
+document.getElementById('armBtn').addEventListener('click',()=>setMode('armed'));
+document.getElementById('disarmBtn').addEventListener('click',()=>setMode('off'));
+</script>
+</body>
+</html>
